@@ -31,24 +31,14 @@ npm run build
 - Authentication is simulated. The forms do not create accounts or store passwords.
 - Dashboard names and content are sample data.
 - Hospital discovery, symptom assessment, practitioner verification, appointments, messaging and payments are interface placeholders, not working healthcare services.
-- Do not enter real patient or personal health information.
+- Does not contain real patient or personal health information.
 - The symptom-assessment experience must not be represented as a diagnosis. Clinical logic and health content require qualified clinical review.
-- Before a real launch, implement secure backend authentication, role-based authorization, verified practitioner onboarding, privacy controls, audit logging, secure data storage, and appropriate legal/clinical governance.
+- Before a real launch, implementation of secure backend authentication, role-based authorization, verified practitioner onboarding, privacy controls, audit logging, secure data storage, and appropriate legal/clinical governance will be done.
 
-## Suggested next development milestones
+## Next development milestones
 1. Review and customise the visual design and logo.
 2. Add real page components for the hospital and practitioner directories.
 3. Learn and build the Node.js/Express API.
 4. Add database models and secure authentication.
 5. Add role-based route protection and practitioner verification workflow.
 6. Add clinically reviewed symptom guidance only after governance is established.
-
-## Project structure
-```text
-src/
-  components/       Reusable UI components
-  pages/            Route-level pages
-  styles/            Global styles and responsive rules
-  App.jsx            Route definitions
-  main.jsx           React entry point
-```
