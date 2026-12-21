@@ -1,15 +1,38 @@
-# SaluNex — React starter
+# SaluNex
 
-A responsive frontend prototype for the SaluNex healthcare platform.
+A responsive frontend prototype for the SaluNex healthcare platform, built with Next.js (App Router), React, TypeScript and Tailwind CSS.
 
 ## Included
-- Responsive public landing page (desktop and mobile)
-- Separate patient and practitioner registration/login screens
+- Public landing page (desktop and mobile)
+- Separate patient and practitioner registration and sign-in screens
 - Patient dashboard layout
 - Practitioner dashboard layout
-- Reusable Logo, Button, SectionHeading and PortalLayout components
-- React Router navigation
+- Reusable `Logo`, `Button`, `SectionHeading`, `HeroPreview`, `SiteHeader`, `SiteFooter` and `PortalLayout` components
+- File-based routing under `app/` using Next.js App Router
 - Mock/demo content only
+
+## Routes
+| Path | Screen |
+| --- | --- |
+| `/` | Landing page |
+| `/patient/login` | Patient sign in |
+| `/patient/register` | Patient registration |
+| `/practitioner/login` | Practitioner sign in |
+| `/practitioner/register` | Practitioner registration |
+| `/patient/dashboard` | Patient dashboard |
+| `/practitioner/dashboard` | Practitioner dashboard |
+
+## Project structure
+```
+app/
+  layout.tsx            Root layout, fonts and metadata
+  page.tsx              Landing page
+  not-found.tsx         404 page
+  globals.css           Tailwind CSS entry and design tokens
+  patient/…             Patient login, register and dashboard routes
+  practitioner/…        Practitioner login, register and dashboard routes
+components/             Reusable TSX components
+```
 
 ## Run locally
 You need Node.js and npm installed.
@@ -19,13 +42,25 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually http://localhost:5173).
+Open the local URL printed by Next.js (usually http://localhost:3000).
 
-To create a production build:
+To create a production build and start it:
 
 ```bash
 npm run build
+npm run start
 ```
+
+Type-check the project:
+
+```bash
+npm run typecheck
+```
+
+## Design system
+- Type: Manrope for headings, Instrument Sans for body copy, Geist Mono for figures and micro-labels, loaded with `next/font`.
+- Colour tokens, shadows and utilities live in `app/globals.css` under `@theme` (`page`, `surface`, `ink`, `accent`, `navy`, `positive`, `sand` and related ramps).
+- Motion is limited to colour, border and shadow transitions, with a global reduced-motion fallback.
 
 ## Important prototype limitations
 - Authentication is simulated. The forms do not create accounts or store passwords.
@@ -36,9 +71,9 @@ npm run build
 - Before a real launch, implementation of secure backend authentication, role-based authorization, verified practitioner onboarding, privacy controls, audit logging, secure data storage, and appropriate legal/clinical governance will be done.
 
 ## Next development milestones
-1. Review and customise the visual design and logo.
+1. Extend the design system to the new directory and booking screens.
 2. Add real page components for the hospital and practitioner directories.
-3. Learn and build the Node.js/Express API.
+3. Build the backend API and server-side session handling.
 4. Add database models and secure authentication.
 5. Add role-based route protection and practitioner verification workflow.
 6. Add clinically reviewed symptom guidance only after governance is established.
