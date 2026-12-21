@@ -59,8 +59,10 @@ npm run typecheck
 
 ## Design system
 - Type: Manrope for headings, Instrument Sans for body copy, Geist Mono for figures and micro-labels, loaded with `next/font`.
-- Colour tokens, shadows and utilities live in `app/globals.css` under `@theme` (`page`, `surface`, `ink`, `accent`, `navy`, `positive`, `sand` and related ramps).
-- Motion is limited to colour, border and shadow transitions, with a global reduced-motion fallback.
+- Colour tokens, shadows and utilities live in `app/globals.css` under `@theme` (`page`, `surface`, `ink`, `accent`, `navy`, `positive`, `sand` and related ramps). Text tokens are tuned for WCAG AA contrast across light and navy surfaces.
+- Shape language: pill actions, soft 20-30px double-bezel shells for feature surfaces, hairline editorial dividers for lists, and 10-14px radii for inputs and icon tiles.
+- Motion: restrained hero and menu entrances, scroll-linked reveals where supported, and colour, border, shadow and transform transitions with a global reduced-motion fallback.
+- Accessibility: skip links, visible focus rings, labelled landmarks and sections, keyboard-safe mobile navigation, native accessible information dialogs and honest prototype messaging.
 
 ## Important prototype limitations
 - Authentication is simulated. The forms do not create accounts or store passwords.

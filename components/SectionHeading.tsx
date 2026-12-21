@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 
 type SectionHeadingProps = {
-  eyebrow?: string;
+  id?: string;
+  label?: string;
   title: ReactNode;
   text?: string;
   centered?: boolean;
@@ -9,7 +10,8 @@ type SectionHeadingProps = {
 };
 
 export default function SectionHeading({
-  eyebrow,
+  id,
+  label,
   title,
   text,
   centered = false,
@@ -17,19 +19,20 @@ export default function SectionHeading({
 }: SectionHeadingProps) {
   return (
     <div
-      className={`max-w-2xl ${centered ? "mx-auto text-center" : ""} ${className}`.trim()}
+      className={`max-w-3xl ${centered ? "mx-auto text-center" : ""} ${className}`.trim()}
     >
-      {eyebrow && (
-        <p className={`eyebrow text-accent ${centered ? "" : "text-left"}`}>
-          {eyebrow}
-        </p>
+      {label && (
+        <p className="text-sm font-semibold leading-6 text-accent">{label}</p>
       )}
-      <h2 className="mt-3 font-display text-[34px] font-extrabold leading-[1.1] tracking-[-0.04em] text-ink sm:text-[40px]">
+      <h2
+        id={id}
+        className="mt-3 font-display text-[38px] font-extrabold leading-[1.05] tracking-[-0.045em] text-ink sm:text-[46px] lg:text-[52px]"
+      >
         {title}
       </h2>
       {text && (
         <p
-          className={`mt-4 text-[16px] leading-7 text-secondary ${
+          className={`mt-5 text-[17px] leading-8 text-secondary ${
             centered ? "mx-auto max-w-xl" : "max-w-xl"
           }`}
         >
