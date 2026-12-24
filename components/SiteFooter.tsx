@@ -59,7 +59,7 @@ export default function SiteFooter() {
         className="pointer-events-none absolute -bottom-32 -left-24 h-72 w-72 rounded-full bg-accent/15 blur-3xl"
       />
 
-      <div className="relative mx-auto w-full max-w-[1240px] px-6 md:px-8">
+      <div className="relative mx-auto w-full max-w-311 px-6 md:px-8">
         <div className="flex flex-col gap-12 pb-12 lg:flex-row lg:justify-between lg:gap-20">
           <div className="max-w-xs">
             <Logo light />
